@@ -790,7 +790,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
 <main id="main">
   <section class="hero" id="hero" data-view="home" aria-labelledby="hero-h">
     <div class="par" id="par"><div class="scene" id="scene" aria-hidden="true">
-      <picture><source media="(max-aspect-ratio: 9/10)" srcset="h/m0.jpg?v=2611" width="1080" height="1920"><img class="plate" id="plate" src="h/d0.jpg?v=2611" width="1920" height="1080" alt="" fetchpriority="high"></picture>
+      <picture><source media="(max-aspect-ratio: 9/10)" srcset="h/m0.jpg?v=2611" width="1080" height="1920"><img class="plate" id="plate" src="h/d0.jpg?v=2611" width="1920" height="1080" alt="A laptop on a stone plinth showing a website designed by AIV Designs" fetchpriority="high"></picture>
       <video class="plate" id="film" muted playsinline preload="auto" disablepictureinpicture></video>
       <div class="spill" id="spill"></div>
       <div class="screen" id="screen">
@@ -862,7 +862,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
                 <div class="o-body"><div class="o-img">photo coming soon</div><div class="o-txt"><b>Quality Work Since 1998</b><i></i><i></i><i></i><i></i><i class="s"></i><u>Click here for a quote</u></div></div>
                 <div class="o-foot">You are visitor no. 004127 &middot; Best viewed in Internet Explorer</div>
               </div>
-              <div class="new"><img src="c/halden.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"></div>
+              <div class="new"><img src="c/halden.jpg" alt="The redesigned Halden Kitchens homepage" width="960" height="600" loading="lazy" decoding="async"></div>
               <i class="scan"></i>
               <span class="tag-b">Before</span><span class="tag-a">After</span>
             </div>
@@ -1004,7 +1004,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
             <p class="hw-when">Fast, and we'll tell you exactly when</p>
           </div>
           <div class="hw-vis v1" aria-hidden="true">
-            <div class="br"><div class="br-bar"><i></i><i></i><i></i><span>aivdesigns.co.uk/concept/your-business</span></div><img src="c/fennick.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><i class="br-wipe"></i></div>
+            <div class="br"><div class="br-bar"><i></i><i></i><i></i><span>aivdesigns.co.uk/concept/your-business</span></div><img src="c/fennick.jpg" alt="Fennick restaurant homepage concept in a browser" width="960" height="600" loading="lazy" decoding="async"><i class="br-wipe"></i></div>
             <div class="note"><b>Your concept is ready</b><span>Private link, just for you</span></div>
           </div>
         </article>
@@ -1018,7 +1018,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
           </div>
           <div class="hw-vis v2" aria-hidden="true">
             <div class="call">
-              <div class="share"><img src="c/halden.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><svg class="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="ring"></span></div>
+              <div class="share"><img src="c/halden.jpg" alt="Halden Kitchens concept shared on a private link" width="960" height="600" loading="lazy" decoding="async"><svg class="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="ring"></span></div>
               <div class="tiles"><div class="tile"><b>You</b></div><div class="tile me"><svg viewBox="0 0 2077 1135"><path fill="currentColor" d="M541,0 1082,1135 838,1135 541,512 244,1135 0,1135Z"/><path fill="#FF4122" d="M646,0 890,0 1431,1135 1187,1135Z"/><path fill="currentColor" d="M995,0 1239,0 1536,623 1833,0 2077,0 1536,1135Z"/></svg></div></div>
             </div>
           </div>
@@ -1497,7 +1497,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
   let wc=0, wPlaying=-1, dragX=0;
   const shots=P.map((p,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='shot'; b.setAttribute('aria-label','Try '+p.name);
-    b.innerHTML='<img src="c/'+p.id+'.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture></video>';
+    b.innerHTML='<img src="c/'+p.id+'.jpg" alt="'+p.name+' website by AIV Designs" width="960" height="600" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture></video>';
     b.addEventListener('click',()=>{ if(moved) return; const o=off(i); if(o===0) openPlayer(i,b); else wGo(wc+o); });
     rail.appendChild(b);
     const v=b.querySelector('video');
