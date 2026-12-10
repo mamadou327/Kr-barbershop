@@ -83,3 +83,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
 .fmail{margin-left:auto}
 .copy{width:100%;color:var(--fog);font-size:13px;margin:8px 0 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.list h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--on);text-decoration-thickness:2px;text-underline-offset:4px}
+.list h3 a:hover{color:var(--on)}
+.work{margin:0;display:grid;gap:24px}
+.work img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 18px 40px -20px rgba(0,0,0,.35)}
+.work h3{margin:0 0 4px}
+.work .sec{margin:0 0 8px;color:var(--mute);font-size:14px}
+.work figcaption p{margin:0 0 12px}
+.work figcaption a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--on);text-underline-offset:4px}
+@media(min-width:900px){.work{grid-template-columns:1.4fr 1fr;align-items:center}}
