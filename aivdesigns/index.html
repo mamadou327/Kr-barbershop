@@ -1742,18 +1742,17 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
     const f=new FormData(form);
     const body='Name: '+f.get('name')+'\nBusiness: '+f.get('business')+'\nContact: '+f.get('contact')+'\nType: '+(f.get('type')||'Not given')+(f.get('message')?'\n\n'+f.get('message'):'');
     if(!live){ showMailto(f,body,false); return; }
-    send.disabled=true; send.textContent='Sending…';
+    // show the thank-you straight away and send in the background; if sending fails, swap in the email fallback
+    form.querySelectorAll('.f,.submit').forEach(el=>el.hidden=true);
+    done.innerHTML='<h3></h3><p></p>';
+    done.querySelector('h3').textContent='Thanks, '+String(f.get('name')).trim().split(' ')[0]+'. Your enquiry is with us.';
+    done.querySelector('p').textContent='We’ll be in touch at '+String(f.get('contact')).trim()+' about your free concept.';
+    done.hidden=false; done.focus();
     try{
-      const r=await fetch('/api/enquiry',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:f.get('name'),business:f.get('business'),contact:f.get('contact'),type:f.get('type'),message:f.get('message'),website:f.get('website'),took:Date.now()-t0})});
+      const r=await fetch('/api/enquiry',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({name:f.get('name'),business:f.get('business'),contact:f.get('contact'),type:f.get('type'),message:f.get('message'),website:f.get('website'),took:Date.now()-t0})});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||!j.ok) throw new Error('send');
-      form.querySelectorAll('.f,.submit').forEach(el=>el.hidden=true);
-      done.innerHTML='<h3></h3><p></p>';
-      done.querySelector('h3').textContent='Thanks, '+String(f.get('name')).trim().split(' ')[0]+'. Your enquiry is with us.';
-      done.querySelector('p').textContent='We’ll be in touch at '+String(f.get('contact')).trim()+' about your free concept.';
-      done.hidden=false; done.focus();
     }catch(err){ showMailto(f,body,true); }
-    finally{ send.disabled=false; send.textContent='Enquire now'; }
   });
 })();
 </script>
