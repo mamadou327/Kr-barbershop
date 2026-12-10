@@ -1,6 +1,6 @@
 /* Google Analytics only after the visitor says yes (UK cookie rules). Choice is kept in localStorage. */
 (function(){
-  var ID='G-NXS4RM1XQD', K='aiv-analytics';
+  var ID='G-P4J4K0VVS2', K='aiv-analytics';
   window.dataLayer=window.dataLayer||[];
   window.gtag=function(){dataLayer.push(arguments);};
   window.aivTrack=function(name,params){ if(localStorage.getItem(K)==='yes') gtag('event',name,params||{}); };
