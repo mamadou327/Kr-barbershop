@@ -1128,7 +1128,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
       <ul>
         <li><b>When you enquire.</b> Your name, business name, email or phone number, type of business and anything you write in your message.</li>
         <li><b>When you become a client.</b> What we need to do the work and get paid: billing details, the photos, words and files you send us, and any logins you share so we can set up your domain or Google profile.</li>
-        <li><b>When you visit this site.</b> We may use privacy-friendly analytics that count visits and see which pages are read, without cookies and without identifying you.</li>
+        <li><b>When you visit this site.</b> If you accept analytics cookies, Google Analytics records which pages are visited and how people found us. It doesn't tell us who you are. If you say no, nothing is recorded.</li>
       </ul>
       <h3>Why we use it</h3>
       <ul>
@@ -1146,7 +1146,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
       <p>You can ask us for a copy of the information we hold about you, and ask us to correct it, delete it, or stop or limit how we use it. Email <a href="mailto:hello@aivdesigns.co.uk">hello@aivdesigns.co.uk</a> and we will reply within one month.</p>
       <p>If you are unhappy with how we have handled your information, please tell us first so we can put it right. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener" target="_blank">ico.org.uk</a> or on 0303 123 1113.</p>
       <h3>Cookies</h3>
-      <p>This website does not use cookies for tracking or advertising.</p>
+      <p>We only use analytics cookies (Google Analytics) if you accept them in the banner. We never use cookies for advertising. To change your choice, <a href="#" onclick="aivCookieReset();return false">reset your cookie choice</a>.</p>
       <h3>Changes to this policy</h3>
       <p>If we change this policy, we will update this page and the date at the top.</p>
     </div>
@@ -1754,9 +1754,11 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
       const r=await fetch('/api/enquiry',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({name:f.get('name'),business:f.get('business'),contact:f.get('contact'),type:f.get('type'),message:f.get('message'),website:f.get('website'),took:Date.now()-t0})});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||!j.ok) throw new Error('send');
+      if(window.aivTrack) aivTrack('generate_lead',{form:'enquiry'});
     }catch(err){ showMailto(f,body,true); }
   });
 })();
 </script>
+<script src="/consent.js?v=1" defer></script>
 </body>
 </html>
