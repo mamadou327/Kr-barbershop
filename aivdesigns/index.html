@@ -1256,6 +1256,22 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
     {id:'porters',name:"Porter's Desk",sector:'Software for residential buildings',goal:'book product demos',how:"One parcel's trip from courier to collection, told in a single scroll.",glow:'#d3dbb0'}
   ];
   const N=P.length;
+  // carousel + player: the showreel sites, then the redesigns (the hero laptop keeps to P)
+  const W=P.concat([
+    {id:'r01',name:'Giorgio',sector:'Italian restaurant',c:'r/r01.jpg',v:'r/r01.mp4',s:'r/r01.mp4'},
+    {id:'r02',name:'Corsol',sector:'Home builders',c:'r/r02.jpg',v:'r/r02.mp4',s:'r/r02.mp4'},
+    {id:'r03',name:'Independence Veterinary Hospital',sector:'Veterinary hospital',c:'r/r03.jpg',v:'r/r03.mp4',s:'r/r03.mp4'},
+    {id:'r04',name:'Cloudbreak',sector:'Roofing',c:'r/r04.jpg',v:'r/r04.mp4',s:'r/r04.mp4'},
+    {id:'r05',name:'Gottlieb Family Law',sector:'Family law firm',c:'r/r05.jpg',v:'r/r05.mp4',s:'r/r05.mp4'},
+    {id:'r06',name:'Precision',sector:'Personal training',c:'r/r06.jpg',v:'r/r06.mp4',s:'r/r06.mp4'},
+    {id:'r07',name:'Abbots Grange',sector:'Historic country house',c:'r/r07.jpg',v:'r/r07.mp4',s:'r/r07.mp4'},
+    {id:'r08',name:'Monrer',sector:'Property developer',c:'r/r08.jpg',v:'r/r08.mp4',s:'r/r08.mp4'},
+    {id:'r09',name:'V You',sector:'Aesthetics clinic',c:'r/r09.jpg',v:'r/r09.mp4',s:'r/r09.mp4'},
+    {id:'r10',name:'Casey Brown Architecture',sector:'Architecture practice',c:'r/r10.jpg',v:'r/r10.mp4',s:'r/r10.mp4'},
+    {id:'r11',name:'Toronto Physiotherapy',sector:'Physiotherapy clinic',c:'r/r11.jpg',v:'r/r11.mp4',s:'r/r11.mp4'},
+    {id:'r12',name:'Turramurra Veterinary Hospital',sector:'Veterinary hospital',c:'r/r12.jpg',v:'r/r12.mp4',s:'r/r12.mp4'}
+  ]), NW=W.length;
+  const cP=p=>p.c||('c/'+p.id+'.jpg'), vP=p=>p.v||('v/'+p.id+'.mp4'), sP=p=>p.s||('s/'+p.id+'.mp4');
 
   /* ---------- header: tone follows the section under it ---------- */
   const top=$('top'), par=$('par'), heroUi=document.querySelector('.hero-ui'), hero0=document.getElementById('hero'); let lastP=0;
@@ -1495,15 +1511,15 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
   /* ---------- work: a looping carousel; swipe, drag or use the arrows ---------- */
   const car=$('car'), rail=$('rail'), cprev=$('cprev'), cnext=$('cnext');
   let wc=0, wPlaying=-1, dragX=0;
-  const shots=P.map((p,i)=>{
+  const shots=W.map((p,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='shot'; b.setAttribute('aria-label','Try '+p.name);
-    b.innerHTML='<img src="c/'+p.id+'.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture></video>';
+    b.innerHTML='<img src="'+cP(p)+'" alt="" width="960" height="600" loading="lazy" decoding="async"><video muted loop playsinline preload="none" disablepictureinpicture></video>';
     b.addEventListener('click',()=>{ if(moved) return; const o=off(i); if(o===0) openPlayer(i,b); else wGo(wc+o); });
     rail.appendChild(b);
     const v=b.querySelector('video');
-    return {b,v,o:off(i),play(){ if(reduce) return; if(!v.src) v.src='v/'+p.id+'.mp4'; v.play().then(()=>v.classList.add('go')).catch(()=>{}); },stop(){ v.pause(); v.classList.remove('go'); }};
+    return {b,v,o:off(i),play(){ if(reduce) return; if(!v.src) v.src=vP(p); v.play().then(()=>v.classList.add('go')).catch(()=>{}); },stop(){ v.pause(); v.classList.remove('go'); }};
   });
-  function off(i){ let o=((i-wc)%N+N)%N; if(o>N/2) o-=N; return o; }   // -2..3 around the current site
+  function off(i){ let o=((i-wc)%NW+NW)%NW; if(o>NW/2) o-=NW; return o; }   // -2..3 around the current site
   function wPaint(){
     const sw=shots[0].b.offsetWidth, gap=Math.max(14,sw*.04), step=sw*.9+gap;
     shots.forEach((o,i)=>{
@@ -1517,7 +1533,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
     const r=car.getBoundingClientRect(), vis=r.top<innerHeight&&r.bottom>0, want=vis?wc:-1;
     if(want!==wPlaying){ if(wPlaying>=0) shots[wPlaying].stop(); wPlaying=want; if(want>=0) setTimeout(()=>{ if(wPlaying===want) shots[want].play(); },reduce?0:450); }
   }
-  function wGo(i){ wc=((i%N)+N)%N; wPaint(); }
+  function wGo(i){ wc=((i%NW)+NW)%NW; wPaint(); }
   cprev.addEventListener('click',()=>wGo(wc-1)); cnext.addEventListener('click',()=>wGo(wc+1));
   car.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){ e.preventDefault(); wGo(wc+1); shots[wc].b.focus({preventScroll:true}); } else if(e.key==='ArrowLeft'){ e.preventDefault(); wGo(wc-1); shots[wc].b.focus({preventScroll:true}); } });
   // drag or swipe
@@ -1537,9 +1553,9 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:16px 32px;alig
   const dlg=$('player'), plv=$('pl-v'), plr=$('pl-r'), plpp=$('pl-pp'), plt=$('pl-t'), plhint=$('pl-hint'), plscreen=$('pl-screen');
   let plTarget=0, plSeeking=false, plRaf=0, plAuto=true, plHintT=0, heroWasPlaying=false;
   function openPlayer(i,fromEl){
-    const p=P[i];
-    $('pl-name').textContent=p.name; $('pl-how').textContent=p.how; $('pl-goal').textContent='Built to '+p.goal;
-    plv.poster='c/'+p.id+'.jpg'; plv.src='s/'+p.id+'.mp4'; plv.preload='auto'; plTarget=0;
+    const p=W[i];
+    $('pl-name').textContent=p.name; $('pl-how').textContent=p.how||p.sector; $('pl-goal').textContent=p.goal?'Built to '+p.goal:''; $('pl-goal').hidden=!p.goal;
+    plv.poster=cP(p); plv.src=sP(p); plv.preload='auto'; plTarget=0;
     const first=!dlg.open;
     if(first){ dlg.showModal(); doc.classList.add('locked'); heroWasPlaying=playing; if(playing) vids[layer].pause(); }
     requestAnimationFrame(()=>{
