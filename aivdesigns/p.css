@@ -92,3 +92,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
 .work figcaption p{margin:0 0 12px}
 .work figcaption a{color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--on);text-underline-offset:4px}
 @media(min-width:900px){.work{grid-template-columns:1.4fr 1fr;align-items:center}}
+
+/* moving project shots on the service pages */
+.note{margin:0 0 24px;max-width:62ch;color:var(--mute)}
+.shots{display:grid;gap:36px 24px}
+@media(min-width:620px){.shots{grid-template-columns:1fr 1fr}}
+.shot{margin:0}
+.shot .scr{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--stage)}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot video{opacity:0;transition:opacity .4s var(--ease-out)}
+.shot video.go{opacity:1}
+.shot figcaption{padding-top:14px}
+.shot .sec{margin:0 0 4px;color:var(--mute);font-size:14px}
+.shot figcaption p:last-child{margin:0;color:var(--mute)}
