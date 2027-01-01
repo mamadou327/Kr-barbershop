@@ -353,15 +353,6 @@ $('#pcur').addEventListener('change',e=>pcur(e.target.value,true));
  const end=e=>{if(pd&&e.pointerId===pd.id)pd=null}; SP.addEventListener('pointerup',end); SP.addEventListener('pointercancel',end);
 }
 
-// keep the visit form's answers and the calculator's months when a new version of the page reloads it
-try{const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot){hot.snapshot(()=>{keep();const mo=$('#months');const pc=$('#paiement');return{v:2,A:Object.assign({},A),q:q,m:mo?+mo.value:0,c:pc&&pc.dataset.cur||''}});
-  if(hot.ready)hot.ready(d=>{try{if(!d)return;if((d.c==='eur'||d.c==='cfa')&&typeof pcur==='function')pcur(d.c);const mo=$('#months');if(mo&&d.m>=+mo.min&&d.m<=+mo.max&&+mo.value!==d.m){mo.value=d.m;mo.dispatchEvent(new Event('input',{bubbles:true}))}
-    if(!d.A||typeof d.A!=='object')return;for(const k in A)if(typeof d.A[k]==='string')A[k]=d.A[k];
-    // the form before 30 Dec 07:00 kept the hour of the call in hours and had five steps (country, flat, hour, contact, ready)
-    if(A.when!==''&&+A.when<=24)A.when=String(+A.when*60);if(A.when!==''&&SL.indexOf(+A.when)<0)A.when='';
-    q=d.v===2?d.q|0:[0,1,0,2,3][Math.max(0,Math.min(4,d.q|0))];q=Math.max(0,Math.min(3,q));
-    if(q===3&&!(A.name&&A.phone))q=2;if(q>=2&&A.apt==='')q=1;if(A.when!==''||q>0)swDone=true;form()}catch(e){for(const k in A)A[k]='';q=0;form()}})}}catch(e){}
-
 // ---------- language
 const tr=$$('[data-en]').map(e=>[e,e.textContent,e.dataset.en]), al=$$('[data-en-alt]').map(e=>[e,e.alt,e.dataset.enAlt]);
 function lang(l){
